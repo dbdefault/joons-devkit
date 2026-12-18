@@ -210,6 +210,7 @@ async fn ci() -> Result<Value> {
         fs::copy(dir.join(&f), tmp.path().join(f))?;
     }
     save(&tmp.path().join("receipt.json"), &r)?;
+    fs::copy(work.path().join("LICENSE"), tmp.path().join("LICENSE"))?;
     run(Command::new(tmp.path().join(filename("joons-developer"))).arg("check"))?;
     probe(tmp.path(), &sha).await?;
     let sandbox = tempfile::tempdir()?;
