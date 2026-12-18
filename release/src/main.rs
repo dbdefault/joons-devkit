@@ -212,6 +212,11 @@ async fn ci() -> Result<Value> {
     save(&tmp.path().join("receipt.json"), &r)?;
     run(Command::new(tmp.path().join(filename("joons-developer"))).arg("check"))?;
     probe(tmp.path(), &sha).await?;
+    let sandbox = tempfile::tempdir()?;
+    let pin = digest(&tmp.path().join("receipt.json"))?;
+    apply(tmp.path(), sandbox.path(), &pin).await?;
+    apply(tmp.path(), sandbox.path(), &pin).await?;
+    ensure!(active(sandbox.path())?.1 == sha, "activation mismatch");
     ensure!(head()? == sha, "source changed");
     let dst = PathBuf::from(format!("dist/{sha}-{OS}-{ARCH}"));
     fs::create_dir_all("dist")?;
@@ -242,7 +247,9 @@ async fn apply(src: &Path, root: &Path, pin: &str) -> Result<Value> {
     let root = root.canonicalize()?;
     let lock = fs::File::options()
         .create(true)
-        .append(true)
+        .read(true)
+        .write(true)
+        .truncate(false)
         .open(root.join("deploy.lock"))?;
     lock.try_lock()?;
     let dir = root.join(pin);
