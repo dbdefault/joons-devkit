@@ -1,0 +1,12 @@
+{
+  "product": "JOONS 3.0",
+  "module": "JOONS Developer 261218",
+  "revision": "261218",
+  "transport": "stdio",
+  "executable": "joons-developer",
+  "args": ["serve"],
+  "tools": [
+    {"id":"developer.info","category":"개발/환경","description":"개발 모듈 판본과 실행 플랫폼을 확인한다."},
+    {"id":"developer.check","category":"개발/MCP","description":"동봉한 예제 MCP의 목록, 입력 규격, 읽기 결과를 확인한다."}
+  ]
+}
